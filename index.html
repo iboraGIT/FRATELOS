@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DLC Showcase Generator — ibora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===== BACKGROUND PARTICLES ===== -->
+<div class="bg-particles" id="bgParticles"></div>
+
+<!-- ===== HEADER ===== -->
+<header class="app-header">
+  <div class="header-logo">
+    <span class="logo-icon">◈</span>
+    <span class="logo-text">DLC <em>SHOWCASE</em></span>
+  </div>
+  <div class="header-actions">
+    <button class="btn-icon" id="btnSave" title="Sauvegarde manuelle">💾</button>
+    <button class="btn-icon" id="btnReset" title="Réinitialiser">↺</button>
+    <button class="btn-render" id="btnRender">🎨 RENDU FINAL</button>
+  </div>
+</header>
+
+<!-- ===== MAIN LAYOUT ===== -->
+<main class="app-layout">
+
+  <!-- LEFT PANEL: Controls -->
+  <aside class="panel-controls" id="panelControls">
+    <div class="panel-scroll">
+
+      <!-- SECTION: Bannière -->
+      <section class="ctrl-section">
+        <h2 class="ctrl-section-title"><span class="s-icon">🖼</span> Bannière</h2>
+
+        <label class="ctrl-label">Image de bannière
+          <div class="file-drop" id="dropBanner">
+            <input type="file" id="fileBanner" accept="image/*" hidden />
+            <span class="drop-icon">⬆</span>
+            <span class="drop-text">Glisser ou cliquer</span>
+          </div>
+        </label>
+
+        <label class="ctrl-label">Type de fond
+          <select id="bannerBgType" class="ctrl-select">
+            <option value="image">Image importée</option>
+            <option value="color">Couleur unie</option>
+            <option value="gradient">Dégradé</option>
+          </select>
+        </label>
+
+        <div id="bannerColorWrap" class="ctrl-row hidden">
+          <label class="ctrl-label">Couleur <input type="color" id="bannerColor" value="#0d0d1a" class="ctrl-color" /></label>
+        </div>
+
+        <div id="bannerGradWrap" class="ctrl-row hidden">
+          <label class="ctrl-label">Couleur A <input type="color" id="gradA" value="#0d0d1a" class="ctrl-color" /></label>
+          <label class="ctrl-label">Couleur B <input type="color" id="gradB" value="#1a0030" class="ctrl-color" /></label>
+        </div>
+
+        <label class="ctrl-label">Hauteur bannière
+          <div class="slider-row">
+            <input type="range" id="bannerHeight" min="150" max="450" value="260" class="ctrl-range" />
+            <span class="range-val" id="bannerHeightVal">260px</span>
+          </div>
+        </label>
+      </section>
+
+      <!-- SECTION: Titre -->
+      <section class="ctrl-section">
+        <h2 class="ctrl-section-title"><span class="s-icon">✦</span> Titre du jeu</h2>
+
+        <label class="ctrl-label">Titre principal
+          <input type="text" id="gameTitle" value="CYBERPUNK 2077" class="ctrl-input" />
+        </label>
+
+        <label class="ctrl-label">Sous-titre (optionnel)
+          <input type="text" id="gameSubtitle" value="Complete DLC Collection" class="ctrl-input" />
+        </label>
+
+        <div class="ctrl-row">
+          <label class="ctrl-label">Taille titre
+            <input type="number" id="titleSize" value="64" min="20" max="120" class="ctrl-input small" />
+          </label>
+          <label class="ctrl-label">Couleur
+            <input type="color" id="titleColor" value="#FFD700" class="ctrl-color" />
+          </label>
+        </div>
+
+        <label class="ctrl-label">Police
+          <select id="titleFont" class="ctrl-select">
+            <option value="'Rajdhani', sans-serif">Rajdhani</option>
+            <option value="'Orbitron', sans-serif">Orbitron</option>
+            <option value="'Inter', sans-serif">Inter</option>
+            <option value="'Georgia', serif">Georgia</option>
+            <option value="'Impact', sans-serif">Impact</option>
+          </select>
+        </label>
+
+        <div class="ctrl-row">
+          <label class="ctrl-label ctrl-check">
+            <input type="checkbox" id="titleShadow" checked />
+            Ombre portée
+          </label>
+          <label class="ctrl-label ctrl-check">
+            <input type="checkbox" id="titleOutline" />
+            Contour
+          </label>
+        </div>
+      </section>
+
+      <!-- SECTION: Couleurs globales -->
+      <section class="ctrl-section">
+        <h2 class="ctrl-section-title"><span class="s-icon">🎨</span> Style global</h2>
+
+        <div class="ctrl-row">
+          <label class="ctrl-label">Couleur principale
+            <input type="color" id="colorPrimary" value="#FFD700" class="ctrl-color" />
+          </label>
+          <label class="ctrl-label">Couleur secondaire
+            <input type="color" id="colorSecondary" value="#00D4FF" class="ctrl-color" />
+          </label>
+        </div>
+
+        <label class="ctrl-label">Fond de l'affiche
+          <select id="posterBg" class="ctrl-select">
+            <option value="dark">Noir profond</option>
+            <option value="cyber">Cyber violet</option>
+            <option value="space">Space bleu</option>
+            <option value="custom">Personnalisé</option>
+          </select>
+        </label>
+
+        <div id="posterBgColorWrap" class="hidden">
+          <div class="ctrl-row">
+            <label class="ctrl-label">BG Color A <input type="color" id="bgColorA" value="#0a0a0f" class="ctrl-color" /></label>
+            <label class="ctrl-label">BG Color B <input type="color" id="bgColorB" value="#0d0020" class="ctrl-color" /></label>
+          </div>
+        </div>
+
+        <label class="ctrl-label">Mode
+          <div class="toggle-group">
+            <button class="toggle-btn active" data-mode="dark" id="modeDark">🌑 Sombre</button>
+            <button class="toggle-btn" data-mode="light" id="modeLight">☀ Clair</button>
+          </div>
+        </label>
+      </section>
+
+      <!-- SECTION: Image DLC référence -->
+      <section class="ctrl-section">
+        <h2 class="ctrl-section-title"><span class="s-icon">📸</span> Image de référence DLC</h2>
+        <p class="ctrl-hint">Importez une capture de votre liste DLC (Steam, Epic…) comme référence visuelle.</p>
+        <div class="file-drop" id="dropRef">
+          <input type="file" id="fileRef" accept="image/*" hidden />
+          <span class="drop-icon">⬆</span>
+          <span class="drop-text">Glisser ou cliquer</span>
+        </div>
+        <div id="refPreview" class="ref-preview hidden"></div>
+      </section>
+
+      <!-- SECTION: DLC list -->
+      <section class="ctrl-section">
+        <h2 class="ctrl-section-title"><span class="s-icon">🎮</span> DLC</h2>
+        <div id="dlcList" class="dlc-form-list"></div>
+        <button class="btn-add-dlc" id="btnAddDLC">➕ Ajouter un DLC</button>
+      </section>
+
+    </div><!-- /panel-scroll -->
+  </aside>
+
+  <!-- RIGHT PANEL: Preview -->
+  <div class="panel-preview">
+    <div class="preview-header">
+      <span class="preview-label">APERÇU EN TEMPS RÉEL</span>
+      <span class="preview-badge" id="previewBadge">LIVE</span>
+    </div>
+
+    <div class="preview-viewport" id="previewViewport">
+      <!-- THE POSTER -->
+      <div class="poster" id="poster">
+
+        <!-- BANNER -->
+        <div class="poster-banner" id="posterBanner">
+          <div class="banner-overlay"></div>
+          <div class="banner-content">
+            <h1 class="poster-title" id="posterTitle">CYBERPUNK 2077</h1>
+            <p class="poster-subtitle" id="posterSubtitle">Complete DLC Collection</p>
+          </div>
+          <div class="banner-scanlines"></div>
+        </div>
+
+        <!-- STATS BAR -->
+        <div class="poster-stats" id="posterStats">
+          <div class="stat-item">
+            <span class="stat-val" id="statCount">0</span>
+            <span class="stat-lbl">DLC</span>
+          </div>
+          <div class="stat-sep"></div>
+          <div class="stat-item">
+            <span class="stat-val" id="statSize">0 Go</span>
+            <span class="stat-lbl">TAILLE TOTALE</span>
+          </div>
+          <div class="stat-sep"></div>
+          <div class="stat-item">
+            <span class="stat-val" id="statPrice">0,00 €</span>
+            <span class="stat-lbl">VALEUR TOTALE</span>
+          </div>
+        </div>
+
+        <!-- DLC GRID -->
+        <div class="poster-dlcs" id="posterDLCs"></div>
+
+        <!-- FOOTER -->
+        <div class="poster-footer">
+          <div class="footer-line"></div>
+          <span class="footer-sig">Made by <em>ibora</em></span>
+        </div>
+
+      </div><!-- /poster -->
+    </div>
+
+  </div><!-- /panel-preview -->
+
+</main>
+
+<!-- DLC FORM TEMPLATE (hidden) -->
+<template id="dlcFormTpl">
+  <div class="dlc-form-item" data-id="">
+    <div class="dlc-form-header">
+      <span class="dlc-drag-handle" title="Glisser pour réorganiser">⠿</span>
+      <span class="dlc-form-name-preview">DLC #?</span>
+      <div class="dlc-form-actions">
+        <button class="dlc-btn-dup" title="Dupliquer">⧉</button>
+        <button class="dlc-btn-del" title="Supprimer">✕</button>
+      </div>
+    </div>
+    <div class="dlc-form-body">
+      <div class="dlc-img-upload">
+        <div class="dlc-img-drop file-drop-mini">
+          <input type="file" accept="image/*" class="dlc-file-input" hidden />
+          <span>🖼 Image</span>
+        </div>
+        <div class="dlc-img-thumb hidden"></div>
+      </div>
+      <div class="dlc-form-fields">
+        <input type="text" class="ctrl-input dlc-name" placeholder="Nom du DLC" value="" />
+        <div class="ctrl-row">
+          <input type="text" class="ctrl-input dlc-price" placeholder="Prix (ex: 29,99 €)" />
+          <input type="text" class="ctrl-input dlc-size" placeholder="Taille (ex: 23 Go)" />
+        </div>
+        <input type="text" class="ctrl-input dlc-desc" placeholder="Description courte (optionnelle)" />
+      </div>
+    </div>
+  </div>
+</template>
+
+<!-- DLC CARD TEMPLATE (hidden) -->
+<template id="dlcCardTpl">
+  <div class="dlc-card" data-id="">
+    <div class="dlc-card-img">
+      <div class="dlc-card-img-placeholder">◈</div>
+    </div>
+    <div class="dlc-card-info">
+      <h3 class="dlc-card-name"></h3>
+      <div class="dlc-card-meta">
+        <span class="dlc-card-price"></span>
+        <span class="dlc-card-size"></span>
+      </div>
+      <p class="dlc-card-desc"></p>
+    </div>
+    <div class="dlc-card-glow"></div>
+  </div>
+</template>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
